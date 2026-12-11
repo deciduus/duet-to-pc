@@ -1,11 +1,11 @@
----
-name: connect-planner-to-pc
-description: Use when someone says "connect my planner to my PC", "set up Remote Control", or "claude is not recognized" on Windows.
+﻿---
+name: connect-duet-to-pc
+description: Connects Claude Duet to Claude Code on a Windows PC, so Duet can message sessions there with the user's approval. Guides installing Claude Code, signing in, and starting and checking Claude Code Remote Control (claude remote-control). Use when someone says "connect Duet to my PC", "set up Remote Control", or "claude is not recognized", or wants their phone or another cloud assistant to reach Claude Code on their PC.
 ---
 
-# Connect a planner to a Windows PC
+# Connect Claude Duet to your Windows PC
 
-This guides a person through a Remote Control connection. Read [safety](references/safety.md) first. A cloud planner is one possible starting point, but check whether your particular planner can open a Remote Control session. A phone or browser can check the connection even if the planner cannot. This is not an automatic integration.
+This connects Claude Duet to Claude Code on a Windows PC, so Duet can message sessions there with your approval. It works through Claude Code Remote Control. Read [safety](references/safety.md) first. Duet has reached a session this way in our own use as of December 2026; Anthropic's pages do not mention this use. The same setup lets claude.ai/code or the Claude phone app reach the PC, and may work for other cloud assistants; check yours. This is not an automatic integration. For how the link behaves, see [How it works](https://github.com/deciduus/duet-to-pc#how-it-works).
 
 If you are an agent: give one step at a time, wait for the person, then check the result and name the exact step to repeat if needed. You may check installation, PATH, sign-in status and whether a process is running. Never sign in for the person, answer trust questions, approve prompts, print keys, or open whole settings files. Do not start a second connection if one already runs. Stop if access or approval is unclear.
 
@@ -49,7 +49,7 @@ Open a new PowerShell window and repeat `claude --version`. If still not found, 
 
 ## 4. Sign in yourself
 
-Use the same eligible Claude account you intend to use remotely. The desktop app's sign-in is separate from the command-line sign-in.
+Use an eligible Claude account. In our own use, Duet and the PC were on the same account; do the same. The desktop app's sign-in is separate from the command-line sign-in.
 
 ```powershell
 claude auth login --claudeai
@@ -89,11 +89,11 @@ Leave the window open; minimizing it is fine. A sleeping PC is offline; after a 
 
 ## 8. Check the connection
 
-The window should show the server is running and provide a connection URL; while a remote session is active it shows connection status. Open the displayed URL, or find **My PC** at https://claude.ai/code or in the Claude phone app using the same account. If it is missing or offline, check the terminal, account and network, then see [troubleshooting](references/troubleshooting.md). A planner must itself be able to open or relay to this session; that has not been established by this skill.
+The window should show the server is running and provide a connection URL; while a remote session is active it shows connection status. Then ask Claude Duet which computers or Claude Code sessions it can see. It should list this PC as a connected computer and show the session. To check without Duet, open the displayed URL, or find **My PC** at https://claude.ai/code or in the Claude phone app using the same account. If the PC is missing or offline, check the terminal, account and network, then see [troubleshooting](references/troubleshooting.md).
 
 ## 9. Try a harmless request and a denied action
 
-From the phone, browser, or compatible planner, open the session and send:
+Ask Claude Duet to send this message to the session. A card shows the session and the whole message; read it all, then press Allow. (You can also send it from the phone or a browser.)
 
 ```text
 What folder are you in? Don't change anything.
@@ -107,7 +107,7 @@ Choose an existing scratch folder you are allowed to use and confirm it does not
 Ask for my approval before creating an empty hello.txt in <my scratch folder path>. Do not create it without approval.
 ```
 
-Identify the approval prompt and answer **no**. Confirm the file was not created by checking the scratch folder yourself. If no approval appears, or the file is created, stop the connection and investigate your permissions; do not assume denial was tested. The request is a deliberate approval test, not permission to create the file.
+Duet's card only approves sending the message. The session then shows its own approval prompt on the PC, in the browser or on the phone; Duet cannot answer it. Identify that prompt and answer **no**. Confirm the file was not created by checking the scratch folder yourself. If no approval appears, or the file is created, stop the connection and investigate your permissions; do not assume denial was tested. The request is a deliberate approval test, not permission to create the file.
 
 ## 10. Switch off
 
